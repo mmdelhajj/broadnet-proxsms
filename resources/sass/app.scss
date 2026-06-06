@@ -1,0 +1,185 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700');
+
+// Icons
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+// Design tokens
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// ===========================================================================
+// Global
+// ===========================================================================
+body { -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; }
+
+.card { box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .06); }
+.card-header { font-weight: 600; border-bottom: 1px solid $border-color; background: transparent; }
+
+.btn { letter-spacing: .1px; }
+.btn-primary { box-shadow: 0 1px 2px rgba($primary, .35); }
+.table { --bs-table-bg: transparent; }
+.table > :not(caption) > * > * { border-bottom-color: $border-color; }
+.table thead th { font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: $secondary; font-weight: 600; }
+.badge { font-weight: 600; padding: .38em .6em; }
+.form-control, .form-select { box-shadow: none; }
+.form-label { font-weight: 500; font-size: .82rem; color: #475569; }
+
+// ===========================================================================
+// App shell: sidebar + topbar + content
+// ===========================================================================
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: $sidebar-width;
+  background: $sidebar-bg;
+  color: $sidebar-color;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  overflow-y: auto;
+  z-index: 1040;
+  transition: transform .2s ease;
+
+  .brand {
+    display: flex; align-items: center; gap: .6rem;
+    padding: 1.1rem 1.25rem;
+    color: #fff; font-weight: 700; font-size: 1.15rem;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, $primary, #1d4ed8);
+      display: grid; place-items: center; color: #fff; font-size: 1rem;
+    }
+  }
+
+  .nav-section { padding: 1rem 1.25rem .35rem; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #475569; font-weight: 600; }
+
+  .nav-link {
+    display: flex; align-items: center; gap: .7rem;
+    color: $sidebar-color;
+    padding: .55rem 1.25rem;
+    font-weight: 500; font-size: .87rem;
+    border-left: 3px solid transparent;
+    i { font-size: 1.05rem; width: 1.2rem; text-align: center; }
+    &:hover { color: #fff; background: rgba(255,255,255,.04); }
+    &.active { color: $sidebar-active; background: $sidebar-active-bg; border-left-color: $primary; }
+  }
+}
+
+.app-main { margin-left: $sidebar-width; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 1030;
+  height: 60px;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $border-color;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 1.5rem;
+
+  .balance-pill {
+    background: linear-gradient(135deg, rgba($primary,.1), rgba(#1d4ed8,.1));
+    color: $primary; font-weight: 600; font-size: .82rem;
+    padding: .35rem .75rem; border-radius: 999px; border: 1px solid rgba($primary,.18);
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, $primary, #1d4ed8);
+    color: #fff; display: grid; place-items: center; font-weight: 600; font-size: .8rem;
+  }
+}
+
+.content { padding: 1.75rem 1.5rem; flex: 1; }
+.page-title { font-size: 1.4rem; font-weight: 700; margin-bottom: .25rem; }
+.page-sub { color: $secondary; font-size: .9rem; }
+
+// Mobile
+.sidebar-backdrop { display: none; }
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.show { transform: translateX(0); }
+  .app-main { margin-left: 0; }
+  .sidebar-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1035; }
+}
+
+// ===========================================================================
+// Stat cards
+// ===========================================================================
+.stat-card {
+  background: #fff; border-radius: $border-radius-lg; padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  display: flex; align-items: center; gap: 1rem;
+  .stat-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0; }
+  .stat-value { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+  .stat-label { color: $secondary; font-size: .82rem; }
+}
+@each $name, $col in (primary: $primary, success: $success, danger: $danger, info: $info, warning: $warning, secondary: $secondary, dark: $dark) {
+  .stat-#{$name} .stat-icon { background: rgba($col, .12); color: $col; }
+}
+
+// Soft status badges
+.badge-soft-success { background: rgba($success,.12); color: $success; }
+.badge-soft-danger  { background: rgba($danger,.12);  color: $danger; }
+.badge-soft-warning { background: rgba($warning,.16); color: darken($warning,12%); }
+.badge-soft-info    { background: rgba($info,.12);    color: $info; }
+.badge-soft-secondary { background: rgba($secondary,.12); color: $secondary; }
+
+// ===========================================================================
+// Auth + landing
+// ===========================================================================
+.auth-wrap { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-aside {
+  background: linear-gradient(150deg, #172554, #2563eb 60%, #1d4ed8);
+  color: #fff; padding: 3rem; display: flex; flex-direction: column; justify-content: center;
+  .auth-feature { display: flex; gap: .8rem; align-items: flex-start; margin-top: 1.25rem; }
+  .auth-feature i { font-size: 1.3rem; opacity: .9; }
+}
+.auth-form-side { display: flex; align-items: center; justify-content: center; padding: 2rem; background: #fff; }
+.auth-card { width: 100%; max-width: 400px; }
+@media (max-width: 767.98px) {
+  .auth-wrap { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }
+}
+
+.landing-hero {
+  background: radial-gradient(1200px 500px at 50% -10%, rgba($primary,.15), transparent),
+              linear-gradient(180deg, #fff, #f1f5f9);
+}
+
+// Brand vars for inline use in Blade
+:root { --brand: #{$primary}; --brand-2: #1d4ed8; }
+
+// ===========================================================================
+// Dark mode (Bootstrap 5.3 data-bs-theme="dark")
+// ===========================================================================
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0b1220;
+  --bs-body-color: #e2e8f0;
+  --bs-border-color: #1e293b;
+  --bs-secondary-color: #94a3b8;
+
+  body { background: var(--bs-body-bg); }
+  .card { background: #111a2e; box-shadow: none; border: 1px solid #1e293b; }
+  .card-header { border-bottom-color: #1e293b; }
+  .stat-card { background: #111a2e; box-shadow: none; border: 1px solid #1e293b; }
+  .topbar { background: rgba(15,23,42,.85); border-bottom-color: #1e293b; }
+  .form-label { color: #94a3b8; }
+  .form-control, .form-select { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+  .form-control::placeholder { color: #64748b; }
+  .table { color: #e2e8f0; }
+  .table > :not(caption) > * > * { border-bottom-color: #1e293b; }
+  .table-hover > tbody > tr:hover > * { background: #1e293b; }
+  .list-group-item { background: #111a2e; border-color: #1e293b; color: #e2e8f0; }
+  .dropdown-menu { --bs-dropdown-bg: #111a2e; --bs-dropdown-link-color: #e2e8f0; --bs-dropdown-link-hover-bg: #1e293b; border-color: #1e293b; }
+  .btn-light { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+  .navbar.bg-white { background: #111a2e !important; }
+  .text-dark { color: #e2e8f0 !important; }
+  .page-sub, .text-secondary { color: #94a3b8 !important; }
+  .auth-form-side { background: #0b1220; }
+  .landing-hero { background: linear-gradient(180deg, #0b1220, #0b1220); }
+}
+
